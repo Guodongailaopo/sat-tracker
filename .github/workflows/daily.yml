@@ -1,0 +1,67 @@
+﻿name: daily-collect
+
+on:
+  schedule:
+    # UTC 01:30 = 北京时间 09:30；GitHub 的 cron 可能延迟 5–30 分钟
+    - cron: "30 1 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write      # 追加 history/ 以保留审计并避免 60 天不活跃停用
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Collect + export
+        env:
+          SPACETRACK_USER: ${{ secrets.SPACETRACK_USER }}
+          SPACETRACK_PASS: ${{ secrets.SPACETRACK_PASS }}
+        run: python -m sat_tracker run
+
+      - name: Append daily history
+        run: python scripts/append_history.py
+
+      - name: Commit history (keeps scheduled workflow active)
+        run: |
+          git config user.name "sat-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history/
+          if ! git diff --cached --quiet; then
+            git commit -m "history: $(date -u +%F)"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

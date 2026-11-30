@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星座追踪 · Satellite Constellation Tracker</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"></div>
+    <div>
+      <h1>星座追踪 <span class="en">Constellation Tracker</span></h1>
+      <p class="sub" id="meta-line">加载中…</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="badge" id="quality-badge">数据质量</div>
+    <a class="ghost-btn" href="data/meta.json" target="_blank" rel="noopener">数据字典</a>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="overview">总览</button>
+  <button class="tab" data-tab="compare">星座对比</button>
+  <button class="tab" data-tab="constellation">单星座分析</button>
+  <button class="tab" data-tab="satellite">卫星检索</button>
+</nav>
+
+<div class="source-strip" id="source-strip"></div>
+
+<main>
+  <!-- ============ 总览 ============ -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="kpi-row" id="ov-kpi"></div>
+    <div class="cards" id="ov-cards"></div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>关注卫星</h3><span class="hint">典型卫星快照</span></div>
+      <div class="watch-row" id="ov-watch"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>在轨数量变化</h3><span class="hint">按星座堆叠 · 2019 至今</span></div>
+        <div class="chart chart-lg" id="chart-inorbit"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>当前在轨份额</h3><span class="hint" id="share-hint"></span></div>
+        <div class="chart chart-lg" id="chart-share"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>每月发射 / 再入</h3><span class="hint">柱：当月发射入轨 · 线：当月再入</span></div>
+      <div class="chart chart-md" id="chart-monthly"></div>
+    </div>
+
+    <div class="panel" id="decay-panel" style="display:none">
+      <div class="panel-head"><h3>近期再入预报</h3><span class="hint" id="decay-hint">Space-Track 衰减预警</span></div>
+      <div class="table-wrap" style="max-height:320px"><table class="data-table" id="decay-table"></table></div>
+    </div>
+
+    <div class="panel" id="recon-panel" style="display:none">
+      <div class="panel-head"><h3>双源对账</h3><span class="hint">我方编目 vs GCAT satcat 摘录 · 上游通常滞后，差异保留不抹平</span></div>
+      <div class="table-wrap" style="max-height:300px"><table class="data-table" id="recon-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 对比 ============ -->
+  <section class="tab-panel" id="tab-compare">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>选择要对比的星座</h3>
+        <div class="panel-actions">
+          <label class="check"><input type="checkbox" id="cmp-log"> 对数刻度</label>
+          <button class="mini-btn" id="cmp-all">全选</button>
+          <button class="mini-btn" id="cmp-none">清空</button>
+        </div>
+      </div>
+      <div class="chips" id="cmp-chips"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>在轨数量趋势</h3><span class="hint">选中星座</span></div>
+      <div class="chart chart-lg" id="chart-cmp-trend"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>每月发射数量</h3><span class="hint">堆叠柱</span></div>
+        <div class="chart chart-md" id="chart-cmp-monthly"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>累计发射数量</h3><span class="hint">包含已再入</span></div>
+        <div class="chart chart-md" id="chart-cmp-cum"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>指标对照</h3><span class="hint">截至最新快照</span></div>
+      <div class="table-wrap"><table class="data-table" id="cmp-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 单星座 ============ -->
+  <section class="tab-panel" id="tab-constellation">
+    <div class="chips" id="cons-select"></div>
+    <div class="kpi-row" id="cons-kpi"></div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>壳层分布</h3><span class="hint">在轨卫星 · 高度 × 倾角</span></div>
+        <div class="chart chart-lg" id="chart-shell"></div>
+        <div class="shell-list" id="shell-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>在轨年龄分布</h3><span class="hint">发射至今的天数</span></div>
+        <div class="chart chart-md" id="chart-age"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>轨道面分布</h3><span class="hint" id="raan-hint">根据 GP 的升交点赤经聚类（10° 分箱）</span></div>
+      <div class="chart chart-md" id="chart-raan"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>发射批次</h3><span class="hint" id="batch-hint"></span></div>
+      <div class="table-wrap"><table class="data-table" id="batch-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 卫星检索 ============ -->
+  <section class="tab-panel" id="tab-satellite">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>卫星检索</h3>
+        <span class="hint" id="sat-count"></span>
+      </div>
+      <div class="searchbar">
+        <input id="sat-q" type="search" placeholder="输入名称 / NORAD / COSPAR，如 STARLINK-30432、44713、2026-104AB">
+        <select id="sat-cons"></select>
+        <select id="sat-status">
+          <option value="">全部状态</option>
+          <option value="in_orbit">在轨</option>
+          <option value="decayed">已再入</option>
+        </select>
+      </div>
+      <div class="sat-layout">
+        <div class="table-wrap sat-table-wrap"><table class="data-table" id="sat-table"></table></div>
+        <div class="sat-detail" id="sat-detail"><p class="empty">点击左侧任意一行查看卫星详情</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>数据来源：<span id="footer-source">Space-Track / CelesTrak</span>（公开编目）。统计口径：载荷（PAY）计数，不含火箭末级与碎片；"在轨"= 编目中无衰减日期；"在壳层"= 高度与倾角落在星座定义壳层容差内。
+  本页面由 <code>sat_tracker</code> 每日生成，JSON 数据见 <code>web/data/</code>。</p>
+</footer>
+
+<script src="assets/echarts.min.js"></script>
+<script>
+  /* ?snap=1：同步加载单文件快照，确保截图/离线演示时页面在 load 事件前就拿到数据 */
+  if (location.search.indexOf("snap=1") >= 0) {
+    try {
+      var _xhr = new XMLHttpRequest();
+      _xhr.open("GET", "data/all.json", false);
+      _xhr.send(null);
+      window.__DATA__ = JSON.parse(_xhr.responseText);
+    } catch (e) {
+      console.error("snapshot load failed", e);
+    }
+  }
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

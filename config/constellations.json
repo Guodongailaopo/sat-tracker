@@ -1,0 +1,174 @@
+{
+  "method_version": "1.5.0",
+  "updated_at": "2026-11-30",
+  "start_date": "2019-01-01",
+  "constellations": [
+    {
+      "id": "starlink",
+      "name_cn": "星链",
+      "name_en": "Starlink",
+      "operator": "SpaceX",
+      "country": "US",
+      "color": "#3b82f6",
+      "patterns": [
+        "^STARLINK"
+      ],
+      "exclude": [],
+      "target": 12000,
+      "target_note": "FCC 授权第一代 4,408 + 第二代 7,500（Gen2 部分获批），此处按 12,000 量级估算",
+      "shells": [
+        {
+          "name": "53° 壳层",
+          "alt": 480,
+          "inc": 53.0,
+          "tol_alt": 70,
+          "tol_inc": 3
+        },
+        {
+          "name": "43° 壳层",
+          "alt": 480,
+          "inc": 43.0,
+          "tol_alt": 70,
+          "tol_inc": 3
+        },
+        {
+          "name": "70° 壳层",
+          "alt": 460,
+          "inc": 70.0,
+          "tol_alt": 70,
+          "tol_inc": 3
+        },
+        {
+          "name": "97.5° 壳层",
+          "alt": 465,
+          "inc": 97.5,
+          "tol_alt": 70,
+          "tol_inc": 3
+        }
+      ],
+      "note": "编目名 STARLINK-xxxx；v2 mini / DTC 版本名称相同"
+    },
+    {
+      "id": "guowang",
+      "name_cn": "星网",
+      "name_en": "Guowang / SatNet",
+      "operator": "中国卫星网络集团",
+      "country": "CN",
+      "color": "#ef4444",
+      "patterns": [
+        "^HULIANWANG DIGUI",
+        "^HULIANWANG JISHU SHIYAN"
+      ],
+      "exclude": [],
+      "target": 12992,
+      "target_note": "ITU 申报约 12,992 颗（GW-A59 / GW-2 两个子星座）",
+      "shells": [
+        {
+          "name": "1140km/50°",
+          "alt": 1140,
+          "inc": 50.0,
+          "tol_alt": 80,
+          "tol_inc": 3
+        },
+        {
+          "name": "1160km/86°",
+          "alt": 1160,
+          "inc": 86.0,
+          "tol_alt": 80,
+          "tol_inc": 3
+        }
+      ],
+      "note": "编目名为 HULIANWANG DIGUI-xx（互联网低轨），含早期 HULIANWANG JISHU SHIYAN 试验星",
+      "gcat_patterns": [
+        "^XINGWANG",
+        "^WHDW"
+      ]
+    },
+    {
+      "id": "qianfan",
+      "name_cn": "千帆",
+      "name_en": "Qianfan / Spacesail",
+      "operator": "上海垣信卫星",
+      "country": "CN",
+      "color": "#f59e0b",
+      "patterns": [
+        "^QIANFAN"
+      ],
+      "exclude": [],
+      "target": 15000,
+      "target_note": "规划 15,000 颗（2024 首批组网，计划 2030 前完成）",
+      "shells": [
+        {
+          "name": "1060km/89°",
+          "alt": 1060,
+          "inc": 89.0,
+          "tol_alt": 80,
+          "tol_inc": 3
+        },
+        {
+          "name": "800km/89°",
+          "alt": 800,
+          "inc": 89.0,
+          "tol_alt": 80,
+          "tol_inc": 3
+        }
+      ],
+      "note": "编目名 QIANFAN-N"
+    },
+    {
+      "id": "oneweb",
+      "name_cn": "一网",
+      "name_en": "OneWeb",
+      "operator": "Eutelsat OneWeb",
+      "country": "UK/FR",
+      "color": "#22c55e",
+      "patterns": [
+        "^ONEWEB"
+      ],
+      "exclude": [],
+      "target": 648,
+      "target_note": "第一代 648 颗已部署完成",
+      "shells": [
+        {
+          "name": "1200km/87.9°",
+          "alt": 1200,
+          "inc": 87.9,
+          "tol_alt": 80,
+          "tol_inc": 3
+        }
+      ],
+      "note": "编目名 ONEWEB-xxxx"
+    },
+    {
+      "id": "kuiper",
+      "name_cn": "柯伊伯",
+      "name_en": "Kuiper / Leo",
+      "operator": "Amazon",
+      "country": "US",
+      "color": "#a855f7",
+      "patterns": [
+        "^KUIPER"
+      ],
+      "exclude": [],
+      "target": 3236,
+      "target_note": "FCC 授权 3,236 颗",
+      "shells": [
+        {
+          "name": "620km/52°",
+          "alt": 620,
+          "inc": 52.0,
+          "tol_alt": 70,
+          "tol_inc": 3
+        },
+        {
+          "name": "630km/42°",
+          "alt": 630,
+          "inc": 42.0,
+          "tol_alt": 70,
+          "tol_inc": 5
+        }
+      ],
+      "note": "Amazon 低轨星座，编目名 KUIPER-xxxx"
+    }
+  ]
+}

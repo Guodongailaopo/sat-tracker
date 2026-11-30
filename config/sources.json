@@ -1,0 +1,40 @@
+{
+  "user_agent": "sat-tracker/1.1 (personal research; contact: local-user@example.invalid)",
+  "sources": {
+    "celestrak": {
+      "base": "https://celestrak.org",
+      "enabled": true,
+      "min_interval_s": 6,
+      "daily_max_requests": 2,
+      "timeout_s": 150
+    },
+    "spacetrack": {
+      "base": "https://www.space-track.org",
+      "enabled": true,
+      "min_interval_s": 2.5,
+      "daily_max_requests": 60,
+      "timeout_s": 150
+    },
+    "gcat": {
+      "base": "https://planet4589.org",
+      "enabled": true,
+      "url": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
+      "min_interval_s": 10,
+      "daily_max_requests": 2,
+      "timeout_s": 240,
+      "keep_days": 14
+    }
+  },
+  "gp": {
+    "preferred": "auto",
+    "celestrak_group": "active",
+    "max_age_hours": 20,
+    "plane_gap_deg": 1.5,
+    "min_plane_size": 4
+  },
+  "decay": {
+    "enabled": true,
+    "days_ahead": 30,
+    "limit": 800
+  }
+}

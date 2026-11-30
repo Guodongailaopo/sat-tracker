@@ -1,0 +1,3 @@
+# 运行依赖（Windows / Python 3.10+）
+# 除 pandas 外全部使用标准库；本机 DSH 自带环境无需额外安装
+pandas>=2.0
