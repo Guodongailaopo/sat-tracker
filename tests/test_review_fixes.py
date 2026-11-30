@@ -98,6 +98,21 @@ class TestDecayDedupe(unittest.TestCase):
         self.assertTrue(rec["decay_epoch"].startswith(future_b[:10]))
 
 
+class TestEpochAge(unittest.TestCase):
+    def test_naive_and_aware(self):
+        from datetime import datetime, timezone
+        from sat_tracker.metrics import epoch_age_hours
+
+        now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+        # CelesTrak OMM 的 EPOCH 不带 Z
+        self.assertAlmostEqual(epoch_age_hours("2026-11-30T10:00:00.000000", now), 2.0, places=3)
+        self.assertAlmostEqual(epoch_age_hours("2026-11-30T10:00:00Z", now), 2.0, places=3)
+        self.assertAlmostEqual(epoch_age_hours("2026-11-30T10:00:00+00:00", now), 2.0, places=3)
+        self.assertIsNone(epoch_age_hours(""))
+        self.assertIsNone(epoch_age_hours(None))
+        self.assertIsNone(epoch_age_hours("not-a-date"))
+
+
 class TestRecon(unittest.TestCase):
     def test_build_recon(self):
         from sat_tracker.pipeline import build_recon

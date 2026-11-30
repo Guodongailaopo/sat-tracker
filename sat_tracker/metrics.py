@@ -101,6 +101,20 @@ def monthly_series(sats: pd.DataFrame, reg: Registry, end: date,
     return {"months": [m.strftime("%Y-%m") for m in months], "series": out}
 
 
+def epoch_age_hours(epoch: str | None, now: datetime | None = None) -> float | None:
+    """GP 历元年龄（小时）。兼容带 Z / 不带时区 / 纯日期三种写法。"""
+    if not isinstance(epoch, str) or not epoch.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(epoch.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    ref = now or datetime.now(timezone.utc)
+    return (ref - dt).total_seconds() / 3600
+
+
 def constellation_summary(
     sats: pd.DataFrame,
     orbit: pd.DataFrame,
@@ -134,17 +148,10 @@ def constellation_summary(
         operational = int((live_o["operational"] == 1).sum()) if len(live_o) else 0
         gcat_n = int(live_o["operational"].notna().sum()) if len(live_o) else 0
         # 严格 GP 覆盖：历元在 72 小时内（未来容差 1 小时）
-        now = datetime.now(timezone.utc)
         fresh = 0
         for ep in live_o["gp_epoch"]:
-            if not isinstance(ep, str) or not ep:
-                continue
-            try:
-                dt = datetime.fromisoformat(ep.replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            age_h = (now - dt).total_seconds() / 3600
-            if -1 <= age_h <= 72:
+            age_h = epoch_age_hours(ep)
+            if age_h is not None and -1 <= age_h <= 72:
                 fresh += 1
 
         shell_counts = []
