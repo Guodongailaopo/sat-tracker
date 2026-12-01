@@ -1,0 +1,6 @@
+date,constellation,launched,in_orbit,decayed,operational,in_shell,gp_count,gp_pct,failed_launches
+2026-12-01,guowang,271,270,1,198,242,270,100.0,0
+2026-12-01,kuiper,434,428,6,392,388,427,99.8,0
+2026-12-01,oneweb,656,654,2,654,649,651,99.5,0
+2026-12-01,qianfan,275,275,0,238,268,275,100.0,0
+2026-12-01,starlink,13050,11182,1868,10575,9864,11181,100.0,1
